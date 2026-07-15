@@ -166,6 +166,15 @@ class SubmissionStatusUpdate(BaseModel):
     status: str
 
 
+# 1. New model
+class GalleryEntry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    url: str
+    category: str = "Game Zone"
+    branch_slug: Optional[str] = ""
+    caption: Optional[str] = ""
+    created_at: str = Field(default_factory=_iso_now)
 SUBMISSION_COLLECTION_MAP = {
     "bookings": "bookings",
     "franchise": "franchise_enquiries",
@@ -616,9 +625,18 @@ async def newsletter(payload: NewsletterSignup):
 
 
 # ---------- Admin CRUD (generic per collection) ----------
-ALLOWED_ADMIN_COLLECTIONS = {"branches", "games", "offers", "card_offers", "upcoming_stores", "testimonials","blog_posts"}
+ALLOWED_ADMIN_COLLECTIONS = {"branches", "games", "offers", "card_offers", "upcoming_stores", "testimonials","blog_posts", "gallery_images"}
 
 
+@api_router.get("/gallery-images")
+async def get_gallery_images(category: Optional[str] = None, branch: Optional[str] = None):
+    q = {}
+    if category and category != "All":
+        q["category"] = {"$regex": f"^{category}$", "$options": "i"}
+    if branch:
+        q["branch_slug"] = branch
+    docs = await db.gallery_images.find(q).sort("created_at", -1).to_list(500)
+    return _clean_list(docs)
 @api_router.get("/admin/{collection}")
 async def admin_list(collection: str, admin: dict = Depends(require_admin)):
     if collection not in ALLOWED_ADMIN_COLLECTIONS:
