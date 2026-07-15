@@ -469,7 +469,11 @@ SEED_CONTACT_INFO = {
 FAQS = [
     {"q": "Do I need to book in advance?", "a": "Walk-ins are welcome, but weekends & holidays fill up fast — we recommend booking online for parties and groups of 6+."},
     {"q": "What is the minimum age?", "a": "All ages welcome. Certain games have minimum age limits (mentioned on each game card) and kids under 8 need a guardian."},
-    {"q": "Do you offer refunds on credits?", "a": "Unused game credits stay valid for 90 days. Refunds are provided in case of ride/game downtime."},
+    # {"q": "Do you offer refunds on credits?", "a": "Unused game credits stay valid for 90 days. Refunds are provided in case of ride/game downtime."},
+    {
+  "q": "Are game cards refundable or transferable?",
+  "a": "No. All game cards and their credits are strictly non-refundable and non-transferable. Once purchased, they cannot be exchanged, refunded, or transferred."
+},
     {"q": "Is outside food allowed?", "a": "Outside food is not allowed, but our cafe has a wide menu including vegetarian, Jain, and kids options."},
     {"q": "Do you have wheelchair access?", "a": "Yes — all our branches are fully wheelchair accessible with elevators and ramps."},
 ]
